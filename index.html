@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frontier Game Calls</title>
+<meta name="claude:search" content="Website for a small Tennessee maker of handmade hunting calls: turkey pot calls, owl and crow locator calls and deer grunt calls. Visitors browse products, see competition awards and field photos, build an order with a shipping estimate and send it, or get in touch. Rustic walnut, charcoal and lime-green styling like a hand-turned call.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain-spoken, faithful, proud of the craft — a country call maker's shop, not a catalog.
+   IDEA: the page behaves like one of Jason's pot calls: charcoal striking surface, walnut rim, lime lettering.
+   PICTURE: his own photos — the barn-and-gobbler shot as hero, his logo call as the badge.
+   COLOUR and TYPE: walnut + charcoal fields, bone paper, lime from his logo as the one sharp accent; Zilla Slab + Source Sans 3.
+   LAYOUT: full-width bands, nav to footer; shop with a sticky order panel; stacks to one column on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#f4efe5,#171814);--paper:light-dark(#fffdf8,#20211c);--ink:light-dark(#22231f,#ece6da);--mute:light-dark(#5f5a50,#a9a294);--wal:light-dark(#5a3a24,#7a5233);--char:#22231f;--lime:#9ad83a;--limeink:light-dark(#3e6b0d,#b6e86a);--line:light-dark(#ddd4c3,#36372f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(32px,4.2vw,46px)}h3{font-size:22px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--limeink)}img{display:block;max-width:100%}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid transparent;font:700 16px "Source Sans 3",sans-serif;cursor:pointer;text-decoration:none}
+.btn.go{background:var(--lime);color:#17200a}.btn.ghost{border-color:currentColor;color:inherit;background:transparent}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+input,select,textarea{font:16px "Source Sans 3",sans-serif;width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+label{font-weight:600;font-size:15px;display:block;margin:10px 0 4px}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.draft{background:#ffe9a8;color:#3b2f05;font-size:14px;text-align:center;padding:7px 16px}
+nav{position:sticky;top:0;z-index:20;background:var(--char);color:#efe9dc;display:flex;align-items:center;gap:14px;padding:8px max(5vw,16px);flex-wrap:wrap}
+nav .brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:700 20px "Zilla Slab",serif;margin-right:auto}
+nav .brand img{width:40px;height:40px}
+nav .links{display:flex;gap:4px 16px;flex-wrap:wrap}nav .links a{color:#efe9dc;text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+nav .links a:hover{color:var(--lime)}
+#cartBtn{background:var(--lime);color:#17200a;border:0;border-radius:999px;min-height:40px;padding:0 16px;font-weight:700;cursor:pointer}
+</style>
+<div class="draft">Preview build — prices, shipping rates and policies below are placeholders for Jason to confirm.</div>
+<nav>
+  <a class="brand" href="#top"><img src="img/logo-badge.png" alt="">Frontier Game Calls</a>
+  <div class="links"><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#awards">Awards</a><a href="#field">From the field</a><a href="#care">Call care</a><a href="#contact">Contact</a></div>
+  <button id="cartBtn" type="button">Order (<span id="cartCount">0</span>)</button>
+</nav>
+
+<style>
+.hero{position:relative;color:#f6f1e6;background:#1b1c17 url(img/hero-barn.jpg) center/cover;min-height:clamp(460px,72vh,680px);display:flex;align-items:flex-end}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,16,.92) 0%,rgba(20,20,16,.6) 45%,rgba(20,20,16,.05) 80%),linear-gradient(0deg,rgba(20,20,16,.7),transparent 40%)}
+.hero .in{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;max-width:1240px;margin:0 auto;width:100%}
+.hero .badge{width:clamp(130px,17vw,210px);border-radius:50%;box-shadow:0 14px 40px rgba(0,0,0,.55),0 0 0 6px #5a3a24}
+.hero h1{font-size:clamp(40px,6vw,68px);margin:0 0 10px}
+.hero p{font-size:19px;max-width:34em;margin:0 0 20px}
+.hero .tag{color:var(--lime);font:700 18px "Zilla Slab",serif;margin-bottom:8px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:600px){.hero .in{grid-template-columns:1fr}.hero::before{background:linear-gradient(0deg,rgba(20,20,16,.95) 30%,rgba(20,20,16,.35))}}
+</style>
+<header class="hero band" id="top">
+  <div class="in">
+    <img class="badge" src="img/logo-badge.png" alt="Frontier Calls logo on a slate pot call">
+    <div>
+      <div class="tag">Where God + The Outdoors = Success</div>
+      <h1>Handmade game calls from the hills of Tennessee</h1>
+      <p>Turkey pot calls, owl and crow locators and deer grunt calls, turned and tuned one at a time by Jason Lee in Cornersville, Tennessee. Award-winning sound, built to hunt.</p>
+      <div class="cta"><a class="btn go" href="#shop">Shop calls</a><a class="btn ghost" href="#custom">Request a custom call</a></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.trust{background:var(--wal);color:#f6efe2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:18px max(5vw,16px);text-align:center;font-weight:600}
+.trust b{display:block;font:700 22px "Zilla Slab",serif;color:#fff}
+@media(max-width:700px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="trust">
+  <div><b>Handmade</b>Turned &amp; tuned by hand</div>
+  <div><b>Award-winning</b>NWTF &amp; regional medals</div>
+  <div><b>Hunt-tested</b>Proven on Tennessee toms</div>
+  <div><b>Made in TN</b>Cornersville, Tennessee</div>
+</div>
+
+<style>
+.shopgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
+.filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--char);color:#fff;border-color:var(--char)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3;background:#2a2b25;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:21px}.card .kind{font-size:13px;font-weight:700;color:var(--limeink)}
+.card .price{font:700 22px "Zilla Slab",serif;white-space:nowrap}
+.card .opts{display:grid;gap:6px}.card .opts label{margin:0;font-size:14px}
+.card .opts select,.card .opts input{min-height:40px;padding:6px 9px}
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.panel{position:sticky;top:80px;background:var(--paper);border:2px solid var(--char);border-radius:16px;padding:18px}
+:root[data-theme=dark] .panel{border-color:#555}
+.panel h3{margin-bottom:10px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.line .sub{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.qty{display:flex;gap:6px;align-items:center}.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:700}
+.tot{display:grid;grid-template-columns:1fr auto;gap:4px;margin:12px 0;font-size:16px}.tot b{font-size:20px}.tot span:nth-child(even){text-align:right;white-space:nowrap}
+.empty{color:var(--mute);font-size:15px;padding:8px 0}
+@media(max-width:980px){.shopgrid{grid-template-columns:1fr}.panel{position:static}}
+</style>
+<section class="band" id="shop">
+  <div class="wrap">
+    <h2>Shop the calls</h2>
+    <p class="note">Sample prices — Jason will set final pricing. Every call is handmade, so wood grain and finish vary from the photos.</p>
+    <div class="filters" role="group" aria-label="Filter calls">
+      <button type="button" data-f="all" aria-pressed="true">All calls</button>
+      <button type="button" data-f="Turkey">Turkey</button>
+      <button type="button" data-f="Locator">Owl &amp; crow</button>
+      <button type="button" data-f="Deer">Deer</button>
+      <button type="button" data-f="Accessory">Strikers &amp; combos</button>
+    </div>
+    <div class="shopgrid">
+      <div class="cards" id="cards"></div>
+      <aside class="panel" id="order" aria-live="polite">
+        <h3>Your order</h3>
+        <div id="lines"><p class="empty">No calls added yet.</p></div>
+        <label for="ship">Ship to</label>
+        <select id="ship"></select>
+        <label for="method">Shipping method</label>
+        <select id="method">
+          <option value="ga">USPS Ground Advantage (2–5 days)</option>
+          <option value="pm">USPS Priority Mail (1–3 days)</option>
+          <option value="pickup">Local pickup — Cornersville, TN (free)</option>
+        </select>
+        <div class="tot">
+          <span>Calls</span><span id="tSub">$0.00</span>
+          <span>Shipping <small class="note" id="tWt"></small></span><span id="tShip">$0.00</span>
+          <b>Estimated total</b><b id="tAll" style="text-align:right">$0.00</b>
+        </div>
+        <p class="note" id="taxNote">Shipping is an estimate from Cornersville, TN; your final total comes on your invoice.</p>
+        <button class="btn go" id="checkout" type="button" style="width:100%">Place order</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+.dialog{position:fixed;inset:0;z-index:50;background:rgba(10,10,8,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.dialog.open{display:flex}
+.dialog .box{background:var(--paper);color:var(--ink);border-radius:16px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+pre.sum{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,monospace}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+</style>
+<div class="dialog" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT">
+  <div class="box">
+    <div id="step1">
+      <h3 id="dlgT">Where should we send your calls?</h3>
+      <form id="custForm">
+        <div class="two">
+          <div><label for="cName">Full name</label><input id="cName" required autocomplete="name"></div>
+          <div><label for="cEmail">Email</label><input id="cEmail" type="email" required autocomplete="email"></div>
+          <div><label for="cPhone">Phone (optional)</label><input id="cPhone" type="tel" autocomplete="tel"></div>
+          <div><label for="cZip">ZIP code</label><input id="cZip" inputmode="numeric" autocomplete="postal-code"></div>
+        </div>
+        <label for="cAddr">Shipping address</label><textarea id="cAddr" rows="2" autocomplete="street-address" placeholder="Street, city, state"></textarea>
+        <label for="cNote">Notes for Jason (engraving, gift message, timing)</label><textarea id="cNote" rows="2"></textarea>
+        <div class="acts"><button class="btn go" type="submit">Review order</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
+      </form>
+    </div>
+    <div id="step2" hidden>
+      <h3>Send your order to Jason</h3>
+      <p>Orders are confirmed personally. Send this order by email or Facebook Messenger, and Jason will reply with your final total and a secure payment link. Nothing is charged yet.</p>
+      <pre class="sum" id="sum"></pre>
+      <div class="acts">
+        <a class="btn go" id="mailBtn" href="#">Email this order</a>
+        <button class="btn ghost" id="copyBtn" type="button">Copy order</button>
+        <a class="btn ghost" href="https://m.me/100063741156062">Open Messenger</a>
+      </div>
+      <p class="note">Email: <b>jasonlee201129@gmail.com</b>. If the email button doesn't open your mail app, copy the order and paste it into an email or a Messenger chat.</p>
+      <button class="btn ghost" type="button" data-close>Close</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.custom{background:var(--char);color:#efe9dc}
+.custom .g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.custom img{border-radius:14px;width:100%;aspect-ratio:4/3;object-fit:cover}
+.custom ul{padding-left:20px}.custom li{margin:6px 0}.custom h2{color:#fff}
+@media(max-width:800px){.custom .g{grid-template-columns:1fr}}
+</style>
+<section class="band custom" id="custom">
+  <div class="wrap g">
+    <img src="img/workbench.jpg" alt="Pot calls, owl calls, grunt calls and strikers laid out on Jason's workbench" loading="lazy">
+    <div>
+      <h2>Custom calls &amp; gifts</h2>
+      <p>Want a call that's one of a kind? Jason builds to order.</p>
+      <ul>
+        <li>Pick the wood, the striking surface (glass or slate) and the striker.</li>
+        <li>Add a name, date or hunting-camp engraving for a gift or a first-bird keepsake.</li>
+        <li>Matched sets — pot call and owl hooter, or a whole locator kit.</li>
+        <li>Group orders for hunting clubs, youth hunts and NWTF banquets.</li>
+      </ul>
+      <a class="btn go" href="#contact" data-topic="Custom call request">Request a custom call</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.story .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:36px;align-items:start}
+.story p{max-width:62ch}.story img{border-radius:14px;width:100%;position:sticky;top:90px}
+.quote{font:700 24px/1.25 "Zilla Slab",serif;color:var(--wal);border-left:6px solid var(--lime);padding-left:14px;margin:18px 0}
+:root[data-theme=dark] .quote{color:#d9b48f}
+@media(max-width:800px){.story .g{grid-template-columns:1fr}.story img{position:static}}
+</style>
+<section class="band story" id="story">
+  <div class="wrap g">
+    <div>
+      <h2>The story behind Frontier Game Calls</h2>
+      <p>Frontier Game Calls was born out of faith, perseverance, and a love for the outdoors.</p>
+      <p>After serving 18 years in law enforcement, I faced a life-changing battle with severe PTSD. There was a time when I wasn't sure I'd ever find my way back to the life I once knew. I had dedicated my career to helping others, but suddenly I was the one who needed help.</p>
+      <p>One spring morning, sitting in my workshop, I prayed and asked God to either call me home or guide me through the pain and confusion. Shortly afterward, a cardinal landed in the lilac bush outside my window and began singing. Growing up in the hills and creek bottoms of Tennessee, I had always known a cardinal's call as the wake-up call of the woods. That morning, I took it as a wake-up call for my own life.</p>
+      <p>I decided to build my first turkey call, something I had always wanted to do but had never pursued. A few weeks later, while working on that very first call, a beautiful moth known as a Jesus moth landed beside it and took its last breath. I had never seen one before. In that moment, I felt God's presence and knew I was being reminded that I wasn't alone.</p>
+      <p>That experience reignited something in me. I began building calls, not just as a hobby, but as a way to find purpose again and give something back to others.</p>
+      <p>I wanted to honor my dad, who instilled in me a love for the outdoors and helping others. He owned and operated Frontier Taxidermy in Verona, Tennessee, throughout my childhood. While creating my logo, an accidental mark turned the letter "T" into a cross. I took that as another sign and knew what the name needed to be.</p>
+      <p>And so, Frontier Game Calls was born.</p>
+      <p>Today, every call represents more than wood, craftsmanship, and sound. It represents faith, family, perseverance, and the belief that even through our darkest seasons, God can lead us toward a new purpose.</p>
+      <div class="quote">Where God + The Outdoors = Success</div>
+      <p>Thank you for being part of the Frontier Game Calls family. May every call you carry bring you a little closer to the outdoors and remind you to never lose faith in the journey.</p>
+      <p>This was only possible with the strong support of my wife and family and our strong faith in God.</p>
+      <p style="font-weight:700">— Jason Lee, founder</p>
+    </div>
+    <img src="img/owl-hooters.jpg" alt="Two owl hooter calls engraved with the Frontier Calls logo and an owl" loading="lazy">
+  </div>
+</section>
+
+<style>
+.awards{background:var(--wal);color:#f6efe2}.awards h2{color:#fff}
+.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:18px}
+.aw div{background:rgba(0,0,0,.22);border-radius:12px;padding:16px}
+.aw b{display:block;font:700 19px "Zilla Slab",serif;color:#fff;margin-bottom:6px}
+.aw ul{margin:0;padding-left:18px}.medals{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.medals img{border-radius:12px;width:100%;aspect-ratio:4/3;object-fit:cover}
+</style>
+<section class="band awards" id="awards">
+  <div class="wrap">
+    <h2>Proven in competition</h2>
+    <p>Jason's calls are judged against the best call makers in the country — and they keep bringing home medals.</p>
+    <div class="aw" id="aw"></div>
+    <div class="medals">
+      <img src="img/owl-medals.jpg" alt="Owl call with Class VI Owl Calls 1st Place and Best of Class 2023 medals" loading="lazy">
+      <img src="img/glass-medals.jpg" alt="Glass pot call and striker with 2023 glass call medals" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:18px 0}
+.gal figure{margin:0;border-radius:12px;overflow:hidden;background:#2a2b25;position:relative}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.gal figcaption{position:absolute;inset:auto 0 0;padding:20px 10px 8px;color:#fff;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.rev{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.rv{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:16px;color:var(--mute)}
+.share{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
+</style>
+<section class="band" id="field">
+  <div class="wrap">
+    <h2>From the field</h2>
+    <p>Gobblers called in with Frontier calls. Got one on the ground? Send us your photo and it could end up here.</p>
+    <div class="gal">
+      <figure><img src="img/field-1.jpg" alt="Hunter with a strutting gobbler on a stump" loading="lazy"><figcaption>Tennessee longbeard</figcaption></figure>
+      <figure><img src="img/pot-gobbler.jpg" alt="Frontier glass pot call and green striker beside a harvested gobbler" loading="lazy"><figcaption>Glass pot call at work</figcaption></figure>
+      <figure><img src="img/field-2.jpg" alt="Hunter kneeling with a gobbler in a green field" loading="lazy"><figcaption>Spring success</figcaption></figure>
+      <figure><img src="img/glass-pot-field.jpg" alt="Signed Frontier glass pot call lying on a gobbler's head" loading="lazy"><figcaption>Signed 2023 pot call</figcaption></figure>
+    </div>
+    <h3>What hunters are saying</h3>
+    <div class="rev">
+      <div class="rv">Customer review goes here — Jason, send a few real quotes from buyers (with their OK) and they'll fill these cards.</div>
+      <div class="rv">Customer review goes here.</div>
+      <div class="rv">Customer review goes here.</div>
+    </div>
+    <div class="share">
+      <h3>Share your hunt or leave a review</h3>
+      <form id="revForm" class="two">
+        <div><label for="rName">Your name</label><input id="rName" required></div>
+        <div><label for="rCall">Which call?</label><select id="rCall"></select></div>
+        <div style="grid-column:1/-1"><label for="rText">Your story</label><textarea id="rText" rows="3" required></textarea></div>
+        <div style="grid-column:1/-1"><button class="btn go" type="submit">Send my story</button> <span class="note">Attach your photo in the email that opens.</span></div>
+      </form>
+      <p class="note" id="revOut" hidden></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.care{background:var(--paper)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:14px}
+.cg div{border-top:4px solid var(--lime);padding-top:10px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:700;font-size:18px}
+</style>
+<section class="band care" id="care">
+  <div class="wrap">
+    <h2>Call care &amp; tips</h2>
+    <div class="cg">
+      <div><h3>Pot calls</h3><p>Rough up glass or slate lightly with the conditioning pad before each hunt — a fresh surface makes clean yelps and sharp cuts. Keep fingers off the surface; skin oils kill the sound.</p></div>
+      <div><h3>Strikers</h3><p>Keep the striker tip clean and dry. Lightly scuff a slick tip, and store it so the tip doesn't touch anything.</p></div>
+      <div><h3>Owl &amp; crow locators</h3><p>Hoot or caw at first light and dusk to make a gobbler shock-gobble and give away his roost. Go easy on volume when you're close.</p></div>
+      <div><h3>Grunt calls</h3><p>Short, soft grunts work best during the rut. Let the call dry out after a cold, wet sit so moisture doesn't freeze on the reed.</p></div>
+    </div>
+    <h3 style="margin-top:30px">Questions</h3>
+    <details><summary>How long until my call ships?</summary><p>In-stock calls usually ship within a few business days. Custom calls take longer — Jason will give you a date when he confirms your order. (Placeholder — Jason to confirm.)</p></details>
+    <details><summary>How do I pay?</summary><p>Send your order from the shop. Jason replies with your final total, including shipping, and a secure payment link. Your order is made or shipped once payment comes through.</p></details>
+    <details><summary>Can I pick up locally?</summary><p>Yes. Choose "Local pickup" at checkout and Jason will set up a time in Cornersville, Tennessee.</p></details>
+    <details><summary>What if something's wrong with my call?</summary><p>Reach out and Jason will make it right. (Placeholder for the return and repair policy.)</p></details>
+  </div>
+</section>
+
+<style>
+.contact .g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:32px}
+.ci p{margin:6px 0}.ci b{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:800px){.contact .g{grid-template-columns:1fr}}
+footer{background:var(--char);color:#cfc8b8;padding:28px max(5vw,16px);font-size:15px;text-align:center}
+footer b{color:var(--lime);font-family:"Zilla Slab",serif;font-size:18px}
+</style>
+<section class="band contact" id="contact">
+  <div class="wrap g">
+    <div class="ci">
+      <h2>Contact us</h2>
+      <p>Questions, custom orders or a call that needs tuning — Jason answers personally.</p>
+      <p><b>Email</b><a href="mailto:jasonlee201129@gmail.com">jasonlee201129@gmail.com</a></p>
+      <p><b>Facebook</b><a href="https://www.facebook.com/profile.php?id=100063741156062">Frontier Game Calls on Facebook</a></p>
+      <p><b>Messenger</b><a href="https://m.me/100063741156062">Message us on Messenger</a></p>
+      <p><b>Location</b>Cornersville, Tennessee</p>
+    </div>
+    <form id="ctForm">
+      <div class="two">
+        <div><label for="kName">Name</label><input id="kName" required autocomplete="name"></div>
+        <div><label for="kEmail">Email</label><input id="kEmail" type="email" required autocomplete="email"></div>
+      </div>
+      <label for="kTopic">Topic</label>
+      <select id="kTopic"><option>General question</option><option>Custom call request</option><option>Order question</option><option>Group or banquet order</option></select>
+      <label for="kMsg">Message</label><textarea id="kMsg" rows="5" required></textarea>
+      <div class="acts"><button class="btn go" type="submit">Send message</button></div>
+      <p class="note" id="ctOut" hidden></p>
+    </form>
+  </div>
+</section>
+<footer><b>Frontier Game Calls</b><br>Where God + The Outdoors = Success · Handmade in Cornersville, Tennessee</footer>
+
+<script>
+{
+const EMAIL='jasonlee201129@gmail.com';
+// Sample prices (placeholders). oz = shipping weight per item.
+const P=[
+ {id:'glass',name:'Glass Pot Call',kind:'Turkey',price:75,oz:12,img:'img/pot-gobbler.jpg',desc:'Hardwood pot with a glass striking surface and matched striker. Signed and dated.',opts:{surface:['Glass over slate','Glass']}},
+ {id:'slate',name:'Slate Pot Call — Fan Edition',kind:'Turkey',price:70,oz:12,img:'img/slate-pots.jpg',desc:'Charcoal slate surface printed with turkey-fan art and the Frontier logo. Includes striker.',opts:{surface:['Slate']}},
+ {id:'owl',name:'Owl Hooter Locator',kind:'Locator',price:55,oz:5,img:'img/owl-hooters.jpg',desc:'Hand-turned and engraved with an owl. The same style that has placed at the NWTF Grand Nationals.',opts:{}},
+ {id:'crow',name:'Crow Locator Call',kind:'Locator',price:50,oz:5,img:'img/lineup.jpg',desc:'Loud, sharp crow calls to strike gobblers midday. 2nd place crow call, 2024 Southeastern.',opts:{}},
+ {id:'grunt',name:'Whiskey Barrel Oak Grunt Call',kind:'Deer',price:65,oz:6,img:'img/grunt-whiskey-oak.jpg',desc:'Turned from whiskey barrel oak. Comes with a reflective paracord lanyard.',opts:{}},
+ {id:'striker',name:'Custom Striker',kind:'Accessory',price:25,oz:2,img:'img/glass-medals.jpg',desc:'Hardwood or laminate striker, tuned to pair with Frontier pot calls.',opts:{}},
+ {id:'combo',name:'Spring Gobbler Combo',kind:'Accessory',price:120,oz:17,img:'img/lineup.jpg',desc:'Pot call, striker and owl hooter — everything to locate and call a longbeard.',opts:{surface:['Glass','Slate']}}
+];
+const ENGRAVE=15;
+const ST={AL:1,AR:1,GA:1,IL:1,IN:1,KY:1,LA:1,MS:1,MO:1,NC:1,OH:1,SC:1,TN:1,VA:1,WV:1,CO:2,CT:2,DC:2,DE:2,FL:2,IA:2,KS:2,MA:2,MD:2,ME:2,MI:2,MN:2,ND:2,NE:2,NH:2,NJ:2,NM:2,NY:2,OK:2,PA:2,RI:2,SD:2,TX:2,VT:2,WI:2,AK:3,AZ:3,CA:3,HI:3,ID:3,MT:3,NV:3,OR:3,UT:3,WA:3,WY:3};
+// Estimated USPS Ground Advantage by weight tier (oz) and distance band 1=near,2=mid,3=far
+const GA=[[8,[5.5,6.5,7.5]],[16,[6.75,8.25,9.75]],[32,[9.5,11.75,14.25]],[48,[11,14.5,18]]];
+const money=n=>'$'+n.toFixed(2);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cart=[];try{cart=JSON.parse(localStorage.getItem('fgc-cart')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('fgc-cart',JSON.stringify(cart))}catch(e){}};
+
+$('#ship').innerHTML='<option value="">Choose a state</option>'+Object.keys(ST).sort().map(s=>`<option${s==='TN'?' selected':''}>${s}</option>`).join('');
+$('#rCall').innerHTML=P.map(p=>`<option>${p.name}</option>`).join('')+'<option>Custom call</option>';
+
+function renderCards(f){
+ $('#cards').innerHTML=P.filter(p=>f==='all'||p.kind===f).map(p=>`<article class="card"><div class="ph"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></div><div class="bd">
+  <span class="kind">${p.kind==='Locator'?'Owl & crow locator':p.kind==='Accessory'?'Strikers & combos':p.kind+' call'}</span><h3>${p.name}</h3><p class="note" style="margin:0">${p.desc}</p>
+  <div class="opts">${p.opts.surface?`<label for="s-${p.id}">Surface</label><select id="s-${p.id}">${p.opts.surface.map(o=>`<option>${o}</option>`).join('')}</select>`:''}
+  <label for="e-${p.id}">Engraving (+$${ENGRAVE}, optional)</label><input id="e-${p.id}" maxlength="40" placeholder="Name, date or camp"></div>
+  <div class="row"><span class="price">${money(p.price)}</span><button class="btn go" type="button" data-add="${p.id}">Add to order</button></div></div></article>`).join('');
+}
+function shipCost(){
+ const m=$('#method').value, st=$('#ship').value; if(!cart.length||m==='pickup')return {c:0,oz:0};
+ const oz=cart.reduce((a,l)=>a+P.find(p=>p.id===l.id).oz*l.q,0)+6;
+ if(!st)return {c:null,oz};
+ const b=ST[st]-1; let c;
+ const t=GA.find(t=>oz<=t[0]); c=t?t[1][b]:GA[3][1][b]+Math.ceil((oz-48)/16)*[2.5,3.5,4.5][b];
+ if(m==='pm')c=c*1.6+2;
+ return {c:Math.round(c*100)/100,oz};
+}
+function totals(){
+ const sub=cart.reduce((a,l)=>a+(P.find(p=>p.id===l.id).price+(l.eng?ENGRAVE:0))*l.q,0);
+ const s=shipCost(); return {sub,ship:s.c,oz:s.oz,all:sub+(s.c||0)};
+}
+function renderCart(){
+ $('#cartCount').textContent=cart.reduce((a,l)=>a+l.q,0);
+ $('#lines').innerHTML=cart.length?cart.map((l,i)=>{const p=P.find(p=>p.id===l.id);return `<div class="line"><span>${p.name}</span><span>${money((p.price+(l.eng?ENGRAVE:0))*l.q)}</span>
+  <span class="sub">${[l.surf,l.eng?'Engraving: “'+esc(l.eng)+'”':''].filter(Boolean).join(' · ')}</span>
+  <span class="qty"><button type="button" data-dq="${i}" aria-label="One fewer">−</button>${l.q}<button type="button" data-iq="${i}" aria-label="One more">+</button></span></div>`}).join(''):'<p class="empty">No calls added yet.</p>';
+ const t=totals();
+ $('#tSub').textContent=money(t.sub);
+ $('#tShip').textContent=t.ship===null?'Choose a state':money(t.ship);
+ $('#tWt').textContent=t.oz?`(~${(t.oz/16).toFixed(1)} lb packed)`:'';
+ $('#tAll').textContent=money(t.all);
+ $('#taxNote').textContent=($('#ship').value==='TN'?'Tennessee sales tax will be added on your invoice. ':'')+'Shipping is an estimate from Cornersville, TN; your final total comes on your invoice.';
+ save();
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a'); if(!t)return;
+ if(t.dataset.f){document.querySelectorAll('.filters button').forEach(b=>b.setAttribute('aria-pressed',b===t));renderCards(t.dataset.f)}
+ if(t.dataset.add){const id=t.dataset.add,surf=($('#s-'+id)||{}).value||'',eng=$('#e-'+id).value.trim();
+  const ex=cart.find(l=>l.id===id&&l.surf===surf&&l.eng===eng); ex?ex.q++:cart.push({id,surf,eng,q:1});
+  $('#e-'+id).value=''; renderCart(); t.textContent='Added ✓'; setTimeout(()=>t.textContent='Add to order',1200)}
+ if(t.dataset.iq){cart[t.dataset.iq].q++;renderCart()}
+ if(t.dataset.dq){const l=cart[t.dataset.dq];l.q--;if(!l.q)cart.splice(t.dataset.dq,1);renderCart()}
+ if(t.id==='cartBtn')$('#order').scrollIntoView({block:'start'});
+ if(t.id==='checkout'){if(!cart.length){$('#lines').innerHTML='<p class="empty">Add at least one call to place an order.</p>';return}
+  if($('#method').value!=='pickup'&&!$('#ship').value){$('#ship').focus();return}
+  $('#step1').hidden=false;$('#step2').hidden=true;$('#dlg').classList.add('open');$('#cName').focus()}
+ if(t.hasAttribute('data-close'))$('#dlg').classList.remove('open');
+ if(t.dataset.topic)$('#kTopic').value=t.dataset.topic;
+ if(t.id==='copyBtn'){navigator.clipboard.writeText($('#sum').textContent).then(()=>t.textContent='Copied ✓',()=>t.textContent='Select the text to copy')}
+});
+['ship','method'].forEach(id=>$('#'+id).addEventListener('change',renderCart));
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')$('#dlg').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#dlg').classList.remove('open')});
+$('#custForm').addEventListener('submit',e=>{e.preventDefault();const t=totals(),m=$('#method');
+ const txt=['FRONTIER GAME CALLS — ORDER REQUEST','',...cart.map(l=>{const p=P.find(p=>p.id===l.id);return `${l.q} x ${p.name}${l.surf?' ('+l.surf+')':''}${l.eng?' — engrave: "'+l.eng+'"':''} — ${money((p.price+(l.eng?ENGRAVE:0))*l.q)}`}),'',
+ `Calls: ${money(t.sub)}`,`Shipping (${m.options[m.selectedIndex].text}${m.value!=='pickup'?' to '+$('#ship').value:''}): ${t.ship===null?'TBD':money(t.ship)} (estimate)`,`Estimated total: ${money(t.all)}`,'',
+ `Name: ${$('#cName').value}`,`Email: ${$('#cEmail').value}`,`Phone: ${$('#cPhone').value||'—'}`,`Address: ${$('#cAddr').value||'—'} ${$('#cZip').value}`,`Notes: ${$('#cNote').value||'—'}`].join('\n');
+ $('#sum').textContent=txt;$('#mailBtn').href=`mailto:${EMAIL}?subject=${encodeURIComponent('Call order — '+$('#cName').value)}&body=${encodeURIComponent(txt)}`;
+ $('#step1').hidden=true;$('#step2').hidden=false;$('#copyBtn').textContent='Copy order';});
+function mailForm(form,out,subj,body){form.addEventListener('submit',e=>{e.preventDefault();const o=$(out);
+ o.hidden=false;o.innerHTML=`Your email app should open with your message. If it doesn't, email <b>${EMAIL}</b> directly.`;
+ location.href=`mailto:${EMAIL}?subject=${encodeURIComponent(subj())}&body=${encodeURIComponent(body())}`;})}
+mailForm($('#revForm'),'#revOut',()=>'My hunt with a Frontier call',()=>`${$('#rText').value}\n\nCall: ${$('#rCall').value}\n— ${$('#rName').value}\n\n(Attach your photo to this email.)`);
+mailForm($('#ctForm'),'#ctOut',()=>$('#kTopic').value+' — '+$('#kName').value,()=>`${$('#kMsg').value}\n\n${$('#kName').value}\n${$('#kEmail').value}`);
+
+const AW=[
+ ['2025 NWTF Grand Nationals',['Locator calls — 3rd and 5th place']],
+ ['2025 Southeastern Call Maker Competition',['Owl — 1st and 2nd place','Best of Class (Class VII)','Glass pot call — 2nd place']],
+ ['2025 Keystone Classic (Pennsylvania)',['Pot call, other friction surfaces — 3rd place','Locator call — 3rd place']],
+ ['2024 Southeastern Call Maker Competition',['Owl — 1st and 2nd place','Other pot call — 1st and 2nd place','Crow — 2nd place','Glass — 2nd place','Slate — 3rd place']],
+ ['2023 Southeastern Call Makers Competition',['Owl — 1st and 3rd place','Best of Class (Class VI)']],
+ ['Great Lakes NWTF Call Making Competition',['Air-operated locator — 2nd and 4th place']]
+];
+$('#aw').innerHTML=AW.map(a=>`<div><b>${a[0]}</b><ul>${a[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+renderCards('all');renderCart();
+}
+</script>
+</body>
+</html>
